@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Paper & Sienna — design tokens for shaamzzkori.com
+   Extracted verbatim from the live site's styles/main.css (lines 13–113).
+   Drop-in module: import before any component CSS. No selectors except :root,
+   the theme overrides and the pre-2024 fallback.
+   ========================================================================== */
+
+:root {
+    color-scheme: light dark;
+
+    /* surfaces */
+    --paper: light-dark(#FBF8F3, #131110);
+    --paper-2: light-dark(#F4EFE7, #1A1715);
+    --surface: light-dark(#FFFFFF, #201C19);
+
+    /* ink ramp — the only three text colours */
+    --ink: light-dark(#1B1815, #F2ECE3);
+    --ink-2: light-dark(#4C463F, #C7BFB2);
+    --ink-3: light-dark(#6B645B, #A9A296);
+
+    /* hairlines */
+    --line: light-dark(#E6DFD4, #2C2823);
+    --line-strong: light-dark(#CFC5B6, #453F37);
+
+    /* single accent */
+    --accent: light-dark(#A9551F, #E2904F);
+    --accent-strong: light-dark(#8A4416, #F0A96C);
+    --accent-soft: light-dark(#F7EADF, #2B221B);
+    --accent-line: light-dark(#EED9C6, #47372A);
+
+    /* component-only colours */
+    --btn-hover: light-dark(#000000, #FFFDF9);
+    --btn-accent-fg: light-dark(#FFF9F4, #1A1208);
+    --bar-off: light-dark(#DBD2C4, #4F4739);
+    --header-bg: light-dark(rgba(251, 248, 243, .82), rgba(19, 17, 16, .82));
+
+    /* elevation */
+    --shadow-sm: 0 1px 2px light-dark(rgba(27, 24, 21, .05), rgba(0, 0, 0, .5)),
+        0 1px 1px light-dark(rgba(27, 24, 21, .04), rgba(0, 0, 0, .4));
+    --shadow-md: 0 20px 45px -28px light-dark(rgba(27, 24, 21, .45), rgba(0, 0, 0, .8)),
+        0 2px 8px light-dark(rgba(27, 24, 21, .05), rgba(0, 0, 0, .4));
+    --shadow-lg: 0 40px 80px -40px light-dark(rgba(27, 24, 21, .55), rgba(0, 0, 0, .9));
+
+    /* shapes */
+    --r-sm: 10px;
+    --r-md: 16px;
+    --r-lg: 26px;
+    --r-pill: 999px;
+
+    /* layout */
+    --maxw: 1140px;
+    --gutter: clamp(20px, 4.5vw, 40px);
+    --header-h: 74px;
+
+    /* motion */
+    --ease: cubic-bezier(.2, .7, .3, 1);
+
+    /* type */
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+/* manual choice overrides the system preference */
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+/* pre-2024 browsers without light-dark(): freeze the light palette */
+@supports not (color: light-dark(#fff, #000)) {
+    :root {
+        color-scheme: light;
+
+        --paper: #FBF8F3;
+        --paper-2: #F4EFE7;
+        --surface: #FFFFFF;
+
+        --ink: #1B1815;
+        --ink-2: #4C463F;
+        --ink-3: #6B645B;
+
+        --line: #E6DFD4;
+        --line-strong: #CFC5B6;
+
+        --accent: #A9551F;
+        --accent-strong: #8A4416;
+        --accent-soft: #F7EADF;
+        --accent-line: #EED9C6;
+
+        --btn-hover: #000000;
+        --btn-accent-fg: #FFF9F4;
+        --bar-off: #DBD2C4;
+        --header-bg: rgba(251, 248, 243, .82);
+
+        --shadow-sm: 0 1px 2px rgba(27, 24, 21, .05), 0 1px 1px rgba(27, 24, 21, .04);
+        --shadow-md: 0 20px 45px -28px rgba(27, 24, 21, .45), 0 2px 8px rgba(27, 24, 21, .05);
+        --shadow-lg: 0 40px 80px -40px rgba(27, 24, 21, .55);
+    }
+}

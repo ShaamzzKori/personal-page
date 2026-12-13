@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <title>Paper &amp; Sienna — design system · shaamzzkori.com</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+    <style>
+        /* ---------- tokens (extracted from styles/main.css) ---------------- */
+        :root {
+            color-scheme: light;
+            --paper: #FBF8F3;
+            --paper-2: #F4EFE7;
+            --surface: #FFFFFF;
+            --ink: #1B1815;
+            --ink-2: #4C463F;
+            --ink-3: #6B645B;
+            --line: #E6DFD4;
+            --line-strong: #CFC5B6;
+            --accent: #A9551F;
+            --accent-strong: #8A4416;
+            --accent-soft: #F7EADF;
+            --accent-line: #EED9C6;
+            --btn-hover: #000000;
+            --btn-accent-fg: #FFF9F4;
+            --bar-off: #DBD2C4;
+            --header-bg: rgba(251, 248, 243, .82);
+            --shadow-sm: 0 1px 2px rgba(27, 24, 21, .05), 0 1px 1px rgba(27, 24, 21, .04);
+            --shadow-md: 0 20px 45px -28px rgba(27, 24, 21, .45), 0 2px 8px rgba(27, 24, 21, .05);
+            --shadow-lg: 0 40px 80px -40px rgba(27, 24, 21, .55);
+            --r-sm: 10px;
+            --r-md: 16px;
+            --r-lg: 26px;
+            --r-pill: 999px;
+            --maxw: 1140px;
+            --gutter: clamp(20px, 4.5vw, 40px);
+            --header-h: 74px;
+            --ease: cubic-bezier(.2, .7, .3, 1);
+            --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --paper: #131110;
+            --paper-2: #1A1715;
+            --surface: #201C19;
+            --ink: #F2ECE3;
+            --ink-2: #C7BFB2;
+            --ink-3: #A9A296;
+            --line: #2C2823;
+            --line-strong: #453F37;
+            --accent: #E2904F;
+            --accent-strong: #F0A96C;
+            --accent-soft: #2B221B;
+            --accent-line: #47372A;
+            --btn-hover: #FFFDF9;
+            --btn-accent-fg: #1A1208;
+            --bar-off: #4F4739;
+            --header-bg: rgba(19, 17, 16, .82);
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5), 0 1px 1px rgba(0, 0, 0, .4);
+            --shadow-md: 0 20px 45px -28px rgba(0, 0, 0, .8), 0 2px 8px rgba(0, 0, 0, .4);
+            --shadow-lg: 0 40px 80px -40px rgba(0, 0, 0, .9);
+        }
+
+        /* ---------- base --------------------------------------------------- */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.65;
+            font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img, svg { display: block; }
+
+        h1, h2, h3, h4 { margin: 0 0 .5em; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+        h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -.015em; line-height: 1.04; }
+        h2 { font-size: clamp(1.6rem, 2.6vw, 2.15rem); }
+        h3 { font-size: 1.15rem; letter-spacing: -.01em; }
+        p { margin: 0 0 1em; color: var(--ink-2); text-wrap: pretty; }
+        p:last-child { margin-bottom: 0; }
+        strong { font-weight: 600; color: var(--ink); }
+        a { color: var(--accent-strong); text-decoration: none; transition: color .2s var(--ease); }
+        a:hover { color: var(--accent); }
+        ul { margin: 0; padding: 0; list-style: none; }
+        code { padding: .12em .4em; border-radius: 5px; background-color: var(--paper-2); border: 1px solid var(--line); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .86em; color: var(--ink); }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+        .container { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+        .section { padding-block: clamp(36px, 5vw, 64px); }
+        .section + .section { border-top: 1px solid var(--line); }
+        .eyebrow { display: inline-flex; align-items: center; gap: .65em; margin: 0 0 1.1em; font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); }
+        .eyebrow::before { content: ""; width: 26px; height: 1px; background-color: var(--accent); }
+        .lede { font-size: clamp(1.02rem, 1.4vw, 1.15rem); color: var(--ink-2); max-width: 34em; }
+        .muted { color: var(--ink-3); }
+
+        /* ---------- document chrome ---------------------------------------- */
+        .topbar {
+            position: sticky; top: 0; z-index: 10;
+            background-color: var(--header-bg);
+            backdrop-filter: saturate(180%) blur(14px);
+            -webkit-backdrop-filter: saturate(180%) blur(14px);
+            border-bottom: 1px solid var(--line);
+        }
+        .topbar__inner { display: flex; align-items: center; gap: 1rem; min-height: var(--header-h); }
+        .brand { display: inline-flex; align-items: center; gap: .8rem; color: var(--ink); }
+        .brand:hover { color: var(--ink); }
+        .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background-color: var(--ink); color: var(--paper); font-family: var(--font-display); font-size: .92rem; font-weight: 500; letter-spacing: .02em; line-height: 1; flex-shrink: 0; transition: background-color .25s var(--ease), transform .35s var(--ease); }
+        .brand:hover .brand-mark { background-color: var(--accent); transform: rotate(-6deg); }
+        .brand-text { display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }
+        .brand-text strong { font-size: .92rem; }
+        .brand-text small { font-size: .68rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+        .topbar__spacer { flex: 1; }
+        .theme-toggle { display: inline-flex; align-items: center; gap: .45rem; height: 36px; padding: 0 .75rem; border: 1px solid var(--line); border-radius: var(--r-pill); background-color: var(--surface); color: var(--ink-2); font-family: inherit; font-size: .78rem; font-weight: 500; cursor: pointer; transition: color .2s var(--ease), border-color .2s var(--ease); }
+        .theme-toggle:hover { color: var(--ink); border-color: var(--line-strong); }
+        .theme-toggle svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+        .doc-head { padding-block: clamp(36px, 6vw, 72px) clamp(24px, 3vw, 40px); background-image: radial-gradient(90% 80% at 100% 0%, var(--paper-2) 0%, transparent 60%); }
+        .doc-head__meta { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .swatch-line { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.4em; font-size: .78rem; color: var(--ink-3); }
+
+        /* ---------- buttons ------------------------------------------------- */
+        .btn { --btn-bg: var(--ink); --btn-fg: var(--paper); display: inline-flex; align-items: center; justify-content: center; gap: .6em; padding: .85em 1.6em; border: 1px solid transparent; border-radius: var(--r-pill); background-color: var(--btn-bg); color: var(--btn-fg); font-family: inherit; font-size: .93rem; font-weight: 500; line-height: 1.2; cursor: pointer; transition: transform .25s var(--ease), background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease); }
+        .btn:hover { color: var(--btn-fg); background-color: var(--btn-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .btn--accent { --btn-bg: var(--accent); --btn-fg: var(--btn-accent-fg); }
+        .btn--accent:hover { background-color: var(--accent-strong); }
+        .btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); border-color: var(--line-strong); }
+        .btn--ghost:hover { background-color: var(--surface); color: var(--ink); border-color: var(--ink); }
+        .btn--sm { padding: .62em 1.15em; font-size: .82rem; }
+        .btn svg { width: 1em; height: 1em; stroke: currentColor; stroke-width: 1.8; fill: none; }
+        .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+
+        /* ---------- chips --------------------------------------------------- */
+        .chip { display: inline-flex; align-items: center; padding: .34em .85em; border: 1px solid var(--line); border-radius: var(--r-pill); background-color: var(--paper); color: var(--ink-2); font-size: .8rem; font-weight: 500; letter-spacing: .01em; line-height: 1.5; white-space: nowrap; }
+        .chip--accent { background-color: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-strong); }
+        .chip-list { display: flex; flex-wrap: wrap; gap: .45rem; }
+
+        /* ---------- cards --------------------------------------------------- */
+        .card { position: relative; display: flex; flex-direction: column; padding: clamp(22px, 2.5vw, 30px); background-color: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-sm); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease); }
+        .card:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow-md); }
+        .card p { font-size: .95rem; }
+        .card__index { display: block; margin-bottom: auto; padding-bottom: 1.4em; font-family: var(--font-display); font-size: .95rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+
+        .cta-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; padding: clamp(26px, 3.4vw, 40px); background-color: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
+        .cta-band h2 { margin-bottom: .25em; font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
+        .cta-band p { margin: 0; font-size: .95rem; }
+
+        .project-card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); overflow: hidden; background-color: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-sm); transition: box-shadow .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease); }
+        .project-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .project-card__media { display: grid; place-items: center; background: linear-gradient(135deg, var(--paper-2), var(--accent-soft)); border-right: 1px solid var(--line); min-height: 180px; color: var(--ink-3); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+        .project-card__body { display: flex; flex-direction: column; gap: .9em; padding: clamp(22px, 2.8vw, 34px); }
+        .project-card__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4em 1em; }
+        .project-card__top h3 { margin: 0; font-size: clamp(1.15rem, 1.8vw, 1.4rem); letter-spacing: -.015em; }
+        .project-card__year { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+        .project-card__body p { margin: 0; font-size: .95rem; }
+        .project-card__links { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: auto; padding-top: .4em; }
+        .link-arrow { display: inline-flex; align-items: center; gap: .45em; font-size: .84rem; font-weight: 500; color: var(--accent-strong); }
+        .link-arrow svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.9; transition: transform .25s var(--ease); }
+        .link-arrow:hover svg { transform: translate(2px, -2px); }
+
+        .contact-card { display: flex; flex-direction: column; gap: .55em; padding: clamp(22px, 2.4vw, 28px); background-color: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-sm); color: var(--ink); transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); }
+        .contact-card:hover { color: var(--ink); transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow-md); }
+        .contact-card__icon { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: .5em; border-radius: 50%; background-color: var(--accent-soft); color: var(--accent-strong); }
+        .contact-card__icon svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+        .contact-card__label { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+        .contact-card__value { font-size: 1rem; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; transition: color .2s var(--ease); }
+        .contact-card:hover .contact-card__value { color: var(--accent-strong); }
+        .contact-card__note { margin-top: auto; padding-top: .5em; font-size: .84rem; color: var(--ink-3); }
+
+        /* ---------- data patterns ------------------------------------------ */
+        .facts { display: grid; border-top: 1px solid var(--line); }
+        .facts__row { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 1rem; padding-block: 1.05em; border-bottom: 1px solid var(--line); font-size: .93rem; }
+        .facts__row dt { color: var(--ink-3); font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding-top: .2em; }
+        .facts__row dd { margin: 0; color: var(--ink); }
+
+        .timeline { display: grid; margin-top: 1.5em; border-left: 1px solid var(--line); }
+        .timeline__item { position: relative; padding: 0 0 1.6em 1.6em; }
+        .timeline__item::before { content: ""; position: absolute; left: -4px; top: .55em; width: 7px; height: 7px; border-radius: 50%; background-color: var(--accent); }
+        .timeline__item:last-child { padding-bottom: 0; }
+        .timeline__date { display: block; font-size: .74rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+        .timeline__title { display: block; margin: .2em 0 .15em; font-weight: 600; color: var(--ink); }
+        .timeline__place { font-size: .88rem; color: var(--ink-2); }
+
+        .job { position: relative; padding-left: 1.5rem; padding-bottom: 1.7rem; border-left: 1px solid var(--line-strong); }
+        .job:last-child { padding-bottom: 0; }
+        .job::before { content: ""; position: absolute; left: -4.5px; top: .5em; width: 8px; height: 8px; border-radius: 50%; background-color: var(--surface); border: 2px solid var(--accent); }
+        .job--current::before { background-color: var(--accent); }
+        .job__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3em 1.2rem; }
+        .job__title { margin: 0; font-size: 1rem; font-weight: 600; color: var(--ink); }
+        .job__dates { font-size: .74rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .job__company { margin: .2em 0 .7em; font-size: .86rem; color: var(--accent-strong); font-weight: 500; }
+        .job__list { display: grid; gap: .38em; font-size: .885rem; color: var(--ink-2); }
+        .job__list li { position: relative; padding-left: 1em; }
+        .job__list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 4px; height: 4px; border-radius: 50%; background-color: var(--ink-3); opacity: .65; }
+
+        .cv-lang { display: grid; gap: .28em; max-width: 260px; }
+        .cv-lang__row { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+        .cv-lang__name { font-weight: 500; color: var(--ink); font-size: .9rem; }
+        .cv-lang__level { font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+        .cv-lang__bar { display: flex; gap: 3px; }
+        .cv-lang__bar span { flex: 1; height: 3px; border-radius: 2px; background-color: var(--bar-off); }
+        .cv-lang__bar span.on { background-color: var(--accent); }
+
+        .footer-band { background-color: var(--paper-2); border-top: 1px solid var(--line); color: var(--ink-2); font-size: .9rem; padding-block: 28px; }
+        .footer-band .footer-inner { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+
+        /* ---------- palette table ------------------------------------------ */
+        .palette { display: grid; gap: 0; border-top: 1px solid var(--line); }
+        .palette__row { display: grid; grid-template-columns: 12rem 1fr 1fr; gap: 1rem; align-items: center; padding-block: .7em; border-bottom: 1px solid var(--line); font-size: .82rem; }
+        .palette__name { font-family: ui-monospace, Consolas, monospace; font-size: .8rem; color: var(--ink); }
+        .palette__chip { display: flex; align-items: center; gap: .6rem; color: var(--ink-3); font-family: ui-monospace, Consolas, monospace; font-size: .76rem; }
+        .palette__chip i { width: 34px; height: 34px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); flex-shrink: 0; }
+        .palette__head { font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); padding-block: .6em 0; }
+
+        /* ---------- spec helpers -------------------------------------------- */
+        .cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+        .stack > * + * { margin-top: 1.2em; }
+        .spec { border: 1px dashed var(--line-strong); border-radius: var(--r-md); padding: clamp(16px, 2vw, 24px); }
+        .spec__label { display: block; margin-bottom: 1em; font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+        .type-row { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: baseline; padding-block: 1.1em; border-bottom: 1px solid var(--line); }
+        .type-row__meta { font-size: .72rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+        .scale-item { display: flex; align-items: center; gap: 1rem; font-size: .78rem; color: var(--ink-3); }
+        .scale-item i { display: block; height: 10px; background-color: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 2px; }
+        .radius-item { display: grid; gap: .5em; justify-items: center; font-size: .72rem; color: var(--ink-3); }
+        .radius-item i { width: 92px; height: 64px; background-color: var(--surface); border: 1px solid var(--line-strong); }
+        .shadow-item { display: grid; gap: .6em; justify-items: center; font-size: .72rem; color: var(--ink-3); }
+        .shadow-item i { width: 140px; height: 76px; border-radius: var(--r-md); background-color: var(--surface); border: 1px solid var(--line); }
+        .dos { display: grid; gap: .5em; font-size: .92rem; color: var(--ink-2); }
+        .dos li { position: relative; padding-left: 1.4em; }
+        .dos li::before { position: absolute; left: 0; font-weight: 600; }
+        .dos--do li::before { content: "+"; color: var(--accent); }
+        .dos--dont li::before { content: "−"; color: var(--ink-3); }
+
+        @media (max-width: 900px) {
+            .grid-3, .cols-2 { grid-template-columns: 1fr; }
+            .project-card { grid-template-columns: 1fr; }
+            .project-card__media { min-height: 140px; border-right: 0; border-bottom: 1px solid var(--line); }
+            .palette__row { grid-template-columns: 1fr 1fr; }
+            .palette__name { grid-column: 1 / -1; }
+            .type-row { grid-template-columns: 1fr; gap: .3rem; }
+        }
+
+        @media print {
+            @page { size: A4; margin: 12mm; }
+            html, body { background: #fff !important; color: #000 !important; }
+            .topbar { display: none; }
+            .section { break-inside: avoid; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="container topbar__inner">
+            <span class="brand">
+                <span class="brand-mark" aria-hidden="true">DS</span>
+                <span class="brand-text">
+                    <strong>Paper &amp; Sienna</strong>
+                    <small>design system · v1.0</small>
+                </span>
+            </span>
+            <span class="topbar__spacer"></span>
+            <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle colour theme">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"></path>
+                </svg>
+                <span id="themeLabel">Light</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="doc-head">
+        <div class="container">
+            <p class="eyebrow">Design system</p>
+            <h1>Paper &amp; Sienna</h1>
+            <p class="lede">The visual language of shaamzzkori.com — warm paper, ink-brown type, one burnt-sienna
+                accent, Playfair Display over Inter. Tokens below are the live values from
+                <code>styles/main.css</code>; every colour is a light/dark pair.</p>
+            <div class="swatch-line">
+                <span class="chip chip--accent">18 colour pairs</span>
+                <span class="chip">10 type scales</span>
+                <span class="chip">4 radii</span>
+                <span class="chip">3 shadows</span>
+                <span class="chip">2 themes</span>
+                <span class="chip">0 build steps</span>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- 01 palette -->
+        <section class="section">
+            <div class="container">
+                <p class="eyebrow">01 · Foundations</p>
+                <h2>Colour pairs</h2>
+                <p class="lede">Each token is one <code>light-dark()</code> pair. The light column is shown on the
+                    left, the dark counterpart on the right — independent of the page theme.</p>
+                <div class="palette" id="palette">
+                    <div class="palette__row palette__head">
+                        <span>Token</span><span>Light</span><span>Dark</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 typography -->
+        <section class="section">
+            <div class="container">
+                <p class="eyebrow">02 · Type</p>
+                <h2>Two families, ten scales</h2>
+                <p class="lede">Playfair Display is display-only. Inter carries every other word. Both ship Cyrillic
+                    subsets — the site is bilingual and a Latin-only face breaks the RU layout silently.</p>
+
+                <div style="margin-top:2rem">
+                    <div class="type-row">
+                        <div class="type-row__meta">display<br>Playfair 500<br>clamp(2.5–4.5rem)<br>1.04 / −0.015em</div>
+                        <h1 style="margin:0">Dmitriy Shtanenko</h1>
+                    </div>
+                    <div class="type-row">
+                        <div class="type-row__meta">h1-page<br>Playfair 500<br>clamp(2.1–3.4rem)</div>
+                        <h1 style="margin:0;font-size:clamp(2.1rem,4.6vw,3.4rem)">Contacts</h1>
+                    </div>
+                    <div class="type-row">
+                        <div class="type-row__meta">h2<br>Inter 600<br>clamp(1.6–2.15rem)</div>
+                        <h2 style="margin:0">Three things support rests on</h2>
+                    </div>
+                    <div class="type-row">
+                        <div class="type-row__meta">h3<br>Inter 600 · 1.15rem</div>
+                        <h3 style="margin:0">End-user support</h3>
+                    </div>
+                    <div class="type-row">
+                        <div class="type-row__meta">lede<br>Inter 400 · 1.15rem</div>
+                        <p class="lede" style="margin:0">In IT since 2015 — from a Service Desk operator to full support
+                            of a production plant.</p>
+                    </div>
+                    <div class="type-row">
+                        <div class="type-row__meta">body<br>Inter 400 · 1rem · 1.65</div>
+                        <p style="margin:0">Body copy is always <code>--ink-2</code>. The stronger ink is reserved for
+                            headings, values and <strong>emphasis</strong>.</p>
+                    </div>
+                    <div class="type-row">
+                        <div class="type-row__meta">eyebrow<br>Inter 600 · .72rem · .18em</div>
+                        <p class="eyebrow" style="margin:0">What I do</p>
+                    </div>
+                    <div class="type-row">
+                        <div class="type-row__meta">label<br>Inter 600 · .7rem · .16em</div>
+                        <span style="font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)">Currently</span>
+                    </div>
+                    <div class="type-row">
+                        <div class="type-row__meta">button<br>Inter 500 · .93rem</div>
+                        <span class="btn btn--accent" style="pointer-events:none">Open my CV</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 shape, depth, spacing -->
+        <section class="section">
+            <div class="container">
+                <p class="eyebrow">03 · Shape &amp; depth</p>
+                <h2>Radii, shadows, rhythm</h2>
+                <div class="cols-2" style="margin-top:2rem">
+                    <div class="spec">
+                        <span class="spec__label">Radius</span>
+                        <div style="display:flex;gap:1.5rem;flex-wrap:wrap">
+                            <span class="radius-item"><i style="border-radius:10px"></i>r-sm 10</span>
+                            <span class="radius-item"><i style="border-radius:16px"></i>r-md 16</span>
+                            <span class="radius-item"><i style="border-radius:26px"></i>r-lg 26</span>
+                            <span class="radius-item"><i style="border-radius:999px"></i>pill</span>
+                        </div>
+                    </div>
+                    <div class="spec">
+                        <span class="spec__label">Elevation</span>
+                        <div style="display:flex;gap:1.5rem;flex-wrap:wrap">
+                            <span class="shadow-item"><i style="box-shadow:var(--shadow-sm)"></i>shadow-sm</span>
+                            <span class="shadow-item"><i style="box-shadow:var(--shadow-md)"></i>shadow-md</span>
+                            <span class="shadow-item"><i style="box-shadow:var(--shadow-lg)"></i>shadow-lg</span>
+                        </div>
+                        <p class="muted" style="margin-top:1.2em;font-size:.8rem">In dark mode shadows are black on
+                            near-black: depth reads through the 1px border and the hover lift, not the blur.</p>
+                    </div>
+                </div>
+                <div class="spec" style="margin-top:1.5rem">
+                    <span class="spec__label">Spacing scale — 4 · 8 · 12 · 16 · 24 · 32 · 64 · 104</span>
+                    <div style="display:flex;gap:1.25rem;align-items:flex-end;flex-wrap:wrap">
+                        <span class="scale-item"><i style="width:4px"></i>4</span>
+                        <span class="scale-item"><i style="width:8px"></i>8</span>
+                        <span class="scale-item"><i style="width:12px"></i>12</span>
+                        <span class="scale-item"><i style="width:16px"></i>16</span>
+                        <span class="scale-item"><i style="width:24px"></i>24</span>
+                        <span class="scale-item"><i style="width:32px"></i>32</span>
+                        <span class="scale-item"><i style="width:64px"></i>64</span>
+                        <span class="scale-item"><i style="width:104px"></i>104</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 buttons + chips -->
+        <section class="section">
+            <div class="container">
+                <p class="eyebrow">04 · Controls</p>
+                <h2>Buttons &amp; chips</h2>
+                <div class="cols-2" style="margin-top:2rem">
+                    <div class="spec">
+                        <span class="spec__label">Buttons — hover to see the lift</span>
+                        <div class="btn-row">
+                            <button class="btn">Open my CV</button>
+                            <button class="btn btn--accent">Open my CV</button>
+                            <button class="btn btn--ghost">View projects</button>
+                            <button class="btn btn--ghost btn--sm">Code on GitHub
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M7 17 17 7M9 7h8v8"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="muted" style="margin-top:1.2em;font-size:.8rem">Pill only. 1px transparent border on
+                            every variant keeps widths stable; hover = background change + 2px lift + shadow-md.</p>
+                    </div>
+                    <div class="spec">
+                        <span class="spec__label">Chips — tags and skills</span>
+                        <div class="chip-list">
+                            <span class="chip">HTML</span>
+                            <span class="chip">CSS</span>
+                            <span class="chip">JavaScript</span>
+                            <span class="chip">Cloudflare Pages</span>
+                            <span class="chip chip--accent">Working tool</span>
+                            <span class="chip chip--accent">Pet project</span>
+                        </div>
+                        <p class="muted" style="margin-top:1.2em;font-size:.8rem">Neutral chip = paper fill. Accent chip
+                            = accent-soft fill, accent-line border, accent-strong label.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 cards -->
+        <section class="section">
+            <div class="container">
+                <p class="eyebrow">05 · Containers</p>
+                <h2>Cards &amp; bands</h2>
+
+                <div class="grid-3" style="margin-top:2rem">
+                    <article class="card">
+                        <span class="card__index">01</span>
+                        <h3>End-user support</h3>
+                        <p>Second line and Service Desk: a request from first contact to closure, remote access,
+                            manufacturing systems.</p>
+                    </article>
+                    <article class="card">
+                        <span class="card__index">02</span>
+                        <h3>Hardware &amp; networking</h3>
+                        <p>Diagnostics and modular repair of PCs, laptops and servers, patching network equipment.</p>
+                    </article>
+                    <article class="card">
+                        <span class="card__index">03</span>
+                        <h3>Documentation</h3>
+                        <p>Knowledge bases and instructions for users and colleagues.</p>
+                    </article>
+                </div>
+
+                <article class="project-card" style="margin-top:1.5rem">
+                    <div class="project-card__media">2.06 : 1 media</div>
+                    <div class="project-card__body">
+                        <div class="project-card__top">
+                            <h3>Knowledge base</h3>
+                            <span class="project-card__year">Working tool</span>
+                        </div>
+                        <p>All the work information for the Danone site collected in one place — a tool used every
+                            day and a sandbox for new ideas.</p>
+                        <div class="chip-list">
+                            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+                        </div>
+                        <div class="project-card__links">
+                            <a class="btn btn--ghost btn--sm" href="#">View site
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M7 17 17 7M9 7h8v8"></path>
+                                </svg>
+                            </a>
+                            <a class="btn btn--ghost btn--sm" href="#">Code on GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="grid-3" style="margin-top:1.5rem">
+                    <a class="contact-card" href="#">
+                        <span class="contact-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                <path d="m3.5 7 8.5 6 8.5-6"></path>
+                            </svg>
+                        </span>
+                        <span class="contact-card__label">E-mail</span>
+                        <span class="contact-card__value">shaamzzkori@gmail.com</span>
+                        <span class="contact-card__note">Main channel — job offers, tasks, CV questions.</span>
+                    </a>
+                    <a class="contact-card" href="#">
+                        <span class="contact-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"></path>
+                            </svg>
+                        </span>
+                        <span class="contact-card__label">Phone</span>
+                        <span class="contact-card__value">+7 (982) 723-31-58</span>
+                        <span class="contact-card__note">Calls and messengers · Moscow (UTC+3).</span>
+                    </a>
+                    <a class="contact-card" href="#">
+                        <span class="contact-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 19c-4 1.2-4-2.2-5.6-2.7M15 21v-3.4c0-1 .1-1.4-.5-2 2.3-.3 4.6-1.2 4.6-5.2a4 4 0 0 0-1.1-2.8 3.7 3.7 0 0 0-.1-2.8s-.9-.3-3 1.1a10.3 10.3 0 0 0-5.4 0C7.4 4.5 6.5 4.8 6.5 4.8a3.7 3.7 0 0 0-.1 2.8A4 4 0 0 0 5.3 10.4c0 4 2.3 4.9 4.6 5.2-.4.4-.6.9-.6 1.6V21"></path>
+                            </svg>
+                        </span>
+                        <span class="contact-card__label">GitHub</span>
+                        <span class="contact-card__value">github.com/ShaamzzKori</span>
+                        <span class="contact-card__note">Projects and the source of this site.</span>
+                    </a>
+                </div>
+
+                <div class="cta-band" style="margin-top:1.5rem">
+                    <div>
+                        <h2>The full CV</h2>
+                        <p>Experience, responsibilities, skills and languages on one page — printable as PDF.</p>
+                    </div>
+                    <div class="btn-row">
+                        <a class="btn" href="#">Open my CV</a>
+                        <a class="btn btn--ghost" href="#">Get in touch</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 data patterns -->
+        <section class="section">
+            <div class="container">
+                <p class="eyebrow">06 · Data</p>
+                <h2>Facts, timeline, levels</h2>
+                <div class="cols-2" style="margin-top:2rem">
+                    <div>
+                        <dl class="facts">
+                            <div class="facts__row"><dt>Experience</dt><dd>In IT since 2015; manufacturing support since 2017</dd></div>
+                            <div class="facts__row"><dt>Currently</dt><dd>VIP IT support engineer, Ventra IT Solutions</dd></div>
+                            <div class="facts__row"><dt>Location</dt><dd>Istra, Moscow region · open to relocation</dd></div>
+                        </dl>
+                        <div class="timeline">
+                            <div class="timeline__item">
+                                <span class="timeline__date">2022 — now</span>
+                                <span class="timeline__title">VIP IT support engineer</span>
+                                <span class="timeline__place">Ventra IT Solutions · Danone head office</span>
+                            </div>
+                            <div class="timeline__item">
+                                <span class="timeline__date">2017 — 2022</span>
+                                <span class="timeline__title">On-site support engineer</span>
+                                <span class="timeline__place">Danone · Nutricia Istra</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="job job--current">
+                            <div class="job__head">
+                                <h3 class="job__title">VIP IT support engineer</h3>
+                                <span class="job__dates">2022 — now</span>
+                            </div>
+                            <p class="job__company">Ventra IT Solutions · Danone</p>
+                            <ul class="job__list">
+                                <li>Support of top management: laptops, mobile devices, meeting rooms.</li>
+                                <li>Ownership of escalations from first contact to closure.</li>
+                            </ul>
+                        </div>
+                        <div class="job">
+                            <div class="job__head">
+                                <h3 class="job__title">On-site support engineer</h3>
+                                <span class="job__dates">2017 — 2022</span>
+                            </div>
+                            <p class="job__company">Danone · Nutricia Istra</p>
+                            <ul class="job__list">
+                                <li>Manufacturing systems support and preventive maintenance.</li>
+                            </ul>
+                        </div>
+                        <div style="margin-top:1.5rem;display:grid;gap:.9rem">
+                            <div class="cv-lang">
+                                <div class="cv-lang__row"><span class="cv-lang__name">Russian</span><span class="cv-lang__level">Native</span></div>
+                                <div class="cv-lang__bar"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+                            </div>
+                            <div class="cv-lang">
+                                <div class="cv-lang__row"><span class="cv-lang__name">English</span><span class="cv-lang__level">B2</span></div>
+                                <div class="cv-lang__bar"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07 chrome -->
+        <section class="section">
+            <div class="container">
+                <p class="eyebrow">07 · Chrome</p>
+                <h2>Header &amp; footer</h2>
+                <div class="spec" style="margin-top:1.5rem">
+                    <span class="spec__label">Header — sticky, 74px, translucent, hairline</span>
+                    <div style="display:flex;align-items:center;gap:1.5rem;min-height:74px;flex-wrap:wrap">
+                        <span class="brand">
+                            <span class="brand-mark" aria-hidden="true">DS</span>
+                            <span class="brand-text"><strong>Dmitriy Shtanenko</strong><small>IT support · infrastructure</small></span>
+                        </span>
+                        <nav style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-left:auto">
+                            <a href="#" style="color:var(--ink);font-size:.885rem;font-weight:500;position:relative">Home<span style="position:absolute;left:0;bottom:0;width:100%;height:1.5px;background:var(--accent);display:block"></span></a>
+                            <a href="#" style="color:var(--ink-2);font-size:.885rem;font-weight:500">About</a>
+                            <a href="#" style="color:var(--ink-2);font-size:.885rem;font-weight:500">CV</a>
+                            <a href="#" style="color:var(--ink-2);font-size:.885rem;font-weight:500">Projects</a>
+                            <a href="#" style="color:var(--ink-2);font-size:.885rem;font-weight:500">Contacts</a>
+                        </nav>
+                        <span style="display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface)">
+                            <a href="#" style="padding:.3em .55em;font-size:.72rem;font-weight:600;letter-spacing:.08em;color:var(--ink-3)">RU</a>
+                            <a href="#" style="padding:.3em .55em;font-size:.72rem;font-weight:600;letter-spacing:.08em;color:var(--paper);background:var(--ink);border-radius:var(--r-pill)">EN</a>
+                        </span>
+                    </div>
+                    <p class="muted" style="margin-top:1em;font-size:.8rem">Nav hover/current = 1.5px accent underline scaling in
+                        from the left. Theme toggle sits between nav and language switch; on mobile the whole nav becomes a
+                        panel under the bar with the toggle full-width and labelled.</p>
+                </div>
+
+                <div class="footer-band" style="margin-top:1.5rem;border-radius:var(--r-md);border:1px solid var(--line)">
+                    <div class="container footer-inner">
+                        <span><strong>Dmitriy Shtanenko</strong> <span class="muted">· IT specialist, Istra</span></span>
+                        <span class="muted" style="font-size:.78rem">© Dmitriy Shtanenko · HTML · CSS · JavaScript</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 08 rules -->
+        <section class="section">
+            <div class="container">
+                <p class="eyebrow">08 · Rules</p>
+                <h2>Do &amp; don't</h2>
+                <div class="cols-2" style="margin-top:2rem">
+                    <ul class="dos dos--do">
+                        <li>Open every section with <code>.eyebrow</code> + <code>h2</code>.</li>
+                        <li>Body copy in <code>--ink-2</code>, headings in <code>--ink</code>, labels in <code>--ink-3</code>.</li>
+                        <li>Use <code>--accent-strong</code> for accent text under 18px; <code>--accent</code> for rules and dots.</li>
+                        <li>Keep the pill radius on every control.</li>
+                        <li>Respect <code>prefers-reduced-motion</code> — reveal starts at <code>opacity: 0</code>.</li>
+                        <li>Reuse the 1140px container and the existing breakpoints.</li>
+                    </ul>
+                    <ul class="dos dos--dont">
+                        <li>No second accent, coloured cards or gradient buttons.</li>
+                        <li>No fourth grey.</li>
+                        <li>No Playfair below 1.05rem or in running text.</li>
+                        <li>No square buttons, no radii outside 10 / 16 / 26 / pill.</li>
+                        <li>Don't let print inherit dark tokens — force <code>#fff</code> / <code>#000</code>.</li>
+                        <li>Don't collapse the CV's two columns for print; switch it to <code>display: block</code>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-band" style="margin-top:2rem">
+        <div class="container footer-inner">
+            <span>Paper &amp; Sienna · design system for shaamzzkori.com</span>
+            <span class="muted" style="font-size:.78rem">Source: live <code>styles/main.css</code>, <code>header.css</code>,
+                <code>pages.css</code>, <code>cv.css</code> · validated with design.md + WCAG AA</span>
+        </div>
+    </footer>
+
+    <script>
+        var TOKENS = [
+            ['paper', '#FBF8F3', '#131110', 'page background, chip fill'],
+            ['paper-2', '#F4EFE7', '#1A1715', 'alt sections, footer, CV sidebar'],
+            ['surface', '#FFFFFF', '#201C19', 'cards, buttons, controls'],
+            ['ink', '#1B1815', '#F2ECE3', 'headings, values, primary fill'],
+            ['ink-2', '#4C463F', '#C7BFB2', 'body copy, nav links'],
+            ['ink-3', '#6B645B', '#A9A296', 'eyebrows, labels, captions'],
+            ['line', '#E6DFD4', '#2C2823', 'hairlines, card borders'],
+            ['line-strong', '#CFC5B6', '#453F37', 'hover borders, rails'],
+            ['accent', '#A9551F', '#E2904F', 'links, dots, numerals, focus'],
+            ['accent-strong', '#8A4416', '#F0A96C', 'accent text, button hover'],
+            ['accent-soft', '#F7EADF', '#2B221B', 'chip fill, icon disc, selection'],
+            ['accent-line', '#EED9C6', '#47372A', 'accent chip border'],
+            ['btn-hover', '#000000', '#FFFDF9', 'primary button hover fill'],
+            ['btn-accent-fg', '#FFF9F4', '#1A1208', 'label on accent button'],
+            ['bar-off', '#DBD2C4', '#4F4739', 'CV language bar, empty segment'],
+            ['online-dot', '#4E8B5C', '#4E8B5C', 'status dot, single use'],
+            ['photo-overlay', '#2B241C', '#2B241C', 'wash under the strip photo'],
+            ['photo-caption', '#FDF7EF', '#FDF7EF', 'text over the strip photo']
+        ];
+
+        var host = document.getElementById('palette');
+        TOKENS.forEach(function (t) {
+            var row = document.createElement('div');
+            row.className = 'palette__row';
+            row.innerHTML =
+                '<span class="palette__name">--' + t[0] + '<br><span style="font-family:var(--font-body);color:var(--ink-3);font-size:.72rem">' + t[3] + '</span></span>' +
+                '<span class="palette__chip"><i style="background:' + t[1] + '"></i>' + t[1] + '</span>' +
+                '<span class="palette__chip"><i style="background:' + t[2] + '"></i>' + t[2] + '</span>';
+            host.appendChild(row);
+        });
+
+        var root = document.documentElement;
+        var toggle = document.getElementById('themeToggle');
+        var label = document.getElementById('themeLabel');
+
+        function paint() {
+            var dark = root.dataset.theme === 'dark';
+            label.textContent = dark ? 'Dark' : 'Light';
+            toggle.setAttribute('aria-label', 'Colour theme: ' + (dark ? 'dark' : 'light') + '. Switch to ' + (dark ? 'light' : 'dark') + '.');
+        }
+
+        toggle.addEventListener('click', function () {
+            root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            paint();
+        });
+
+        paint();
+    </script>
+</body>
+
+</html>
